@@ -76,7 +76,7 @@ namespace Senparc.Weixin.MP.Sample.CustomerMessageHandler
 ```
 上述代码中重写的方法对应了接收不同的Request类型（在MessageHandler.cs源文件中已有详细说明，根据命名规则也很好理解）。
 
-构造函数的inputStream勇于接收来自微信服务器的请求流（如果需要在外部处理，这里也可以传入XDocument）。
+构造函数的inputStream用于接收来自微信服务器的请求流（如果需要在外部处理，这里也可以传入XDocument）。
 
 第二步，在不同的重写方法内，实现自己的方法。
 比如我们对于文字（Text）信息进行这样的处理：
