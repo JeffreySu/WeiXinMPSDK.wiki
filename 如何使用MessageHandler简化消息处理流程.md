@@ -9,6 +9,7 @@
 ***
 
 MessageHandler是一个抽象类，开发者可以在自己的项目中创建自己的类，继承并实现（重写）MessageHandler中提供的方法。
+
 第一步，我们新建一个MyMessageHandler.cs，将MessageHandler作为基类并重写所有方法：
 ``` C#
 using System;
