@@ -6,7 +6,7 @@
 
 WeixinContext
 ----------------
-WeixinContext是全局的上下文实体。WeixinContext本身不是静态类，意味着您可以在同一个应用中创建多个上下文实体。
+WeixinContext是单个用户上下文实体的容器（暂且称为全局上下文）。WeixinContext本身不是静态类，意味着您可以在同一个应用中创建多个上下文实体。
 
 同时，一个静态的WeixinContext实例被放入到MessageHandler<TM>中，因此所有项目中由MessageHandler<TM>派生的子类中的WeixinContext是唯一的、全局的（注：TM为实现IMessageContext的类，包括WeixinContext）。
 
