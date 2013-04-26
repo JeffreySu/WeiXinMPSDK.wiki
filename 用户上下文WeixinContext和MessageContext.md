@@ -1,16 +1,18 @@
-# 概述
-    由于微信公众平台的特殊机制，所有的信息都由微信服务器转发而来，因此服务器是无法使用Session对用户会话的上下文进行管理的。
+概述
+--------------
+由于微信公众平台的特殊机制，所有的信息都由微信服务器转发而来，因此服务器是无法使用Session对用户会话的上下文进行管理的。
 
-    为此SDK增加了上下文的模块，并集成到了[MessageHandler](https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8MessageHandler%E7%AE%80%E5%8C%96%E6%B6%88%E6%81%AF%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B)中。
+为此SDK增加了上下文的模块，并集成到了[MessageHandler](https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8MessageHandler%E7%AE%80%E5%8C%96%E6%B6%88%E6%81%AF%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B)中。
 
-## WeixinContext
-    WeixinContext是全局的上下文实体。WeixinContext本身不是静态类，意味着您可以在同一个应用中创建多个上下文实体。
+WeixinContext
+----------------
+WeixinContext是全局的上下文实体。WeixinContext本身不是静态类，意味着您可以在同一个应用中创建多个上下文实体。
 
-    同时，一个静态的WeixinContext实例被放入到MessageHandler<TM>中，因此所有项目中由MessageHandler<TM>派生的子类中的WeixinContext是唯一的、全局的（注：TM为实现IMessageContext的类，包括WeixinContext）。
+同时，一个静态的WeixinContext实例被放入到MessageHandler<TM>中，因此所有项目中由MessageHandler<TM>派生的子类中的WeixinContext是唯一的、全局的（注：TM为实现IMessageContext的类，包括WeixinContext）。
 
-    因此我们在任何一个实现了MessageHandler<TM>的实例中（比如叫MyMessageHandler），都可以访问到一个类型和名称都叫WeixinContext的对象。
+因此我们在任何一个实现了MessageHandler<TM>的实例中（比如叫MyMessageHandler），都可以访问到一个类型和名称都叫WeixinContext的对象。
 
-    WeixinContext用于保存所用户的上下文（MessageContext），并且提供了一系列的方法，主要方法包括：
+  WeixinContext用于保存所用户的上下文（MessageContext），并且提供了一系列的方法，主要方法包括：
 ```C#
         /// <summary>
         /// 重置所有上下文参数，所有记录将被清空
