@@ -19,7 +19,7 @@ using Senparc.Weixin.MP.Entities;
 
 namespace Senparc.Weixin.MP.Sample.CustomerMessageHandler
 {
-    public class MyMessageHandler:MessageHandler
+    public class MyMessageHandler : MessageHandler<MessageContext>
     {
         public MyMessageHandler(Stream inputStream)
             : base(inputStream)
@@ -111,3 +111,12 @@ ResponseMessageBase.CreateFromRequestMessage方法在主页的[readme.md](https:
         }
 ```
 messageHandler.Execute();用于执行整个信息处理过程，其中会调用重写的OnxxRequest方法。
+
+用户上下文
+-----------
+可能您已经注意到，从v0.4.0开始，MessageHandler提供了一个泛型<TM>：
+```C#
+    public class MyMessageHandler : MessageHandler<MessageContext>
+```
+这里的MessageContext是SDK默认提供的一个基于IMessageContext接口的类（已经基本够用），您也可以根据自己的需要实现自己的类。
+关于上下文的说明见这里：[https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E7%94%A8%E6%88%B7%E4%B8%8A%E4%B8%8B%E6%96%87%EF%BC%9AWeixinContext%E5%92%8CMessageContext](https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E7%94%A8%E6%88%B7%E4%B8%8A%E4%B8%8B%E6%96%87WeixinContext%E5%92%8CMessageContext)
