@@ -1,0 +1,1 @@
+用户上下文WeixinContext和MessageContext
