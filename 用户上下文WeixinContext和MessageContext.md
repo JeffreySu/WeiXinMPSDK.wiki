@@ -8,9 +8,9 @@ WeixinContext
 ----------------
 WeixinContext是单个用户上下文实体的容器（暂且称为全局上下文）。WeixinContext本身不是静态类，意味着您可以在同一个应用中创建多个上下文实体。
 
-同时，一个静态的WeixinContext实例被放入到MessageHandler<TM>中，因此所有项目中由MessageHandler<TM>派生的子类中的WeixinContext是唯一的、全局的（注：TM为实现IMessageContext的类，包括WeixinContext）。
+同时，一个静态的WeixinContext实例被放入到`MessageHandler<TM>`中，因此所有项目中由`MessageHandler<TM>`派生的子类中的WeixinContext是唯一的、全局的（注：TM为实现IMessageContext的类，包括WeixinContext）。
 
-因此我们在任何一个实现了MessageHandler<TM>的实例中（比如叫MyMessageHandler），都可以访问到一个类型和名称都叫WeixinContext的对象。
+因此我们在任何一个实现了`MessageHandler<TM>`的实例中（比如叫MyMessageHandler），都可以访问到一个类型和名称都叫WeixinContext的对象。
 
   WeixinContext用于保存所用户的上下文（MessageContext），并且提供了一系列的方法，主要方法包括：
 ```C#
