@@ -66,7 +66,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// </summary>
         /// <param name="userName">用户名（OpenId）</param>
         /// <param name="createIfNotExists">True：如果用户不存在，则创建一个实例，并返回这个最新的实例
-        /// False：用户储存在，则返回null</param>
+        /// False：用户若不存在，则返回null</param>
         /// <returns></returns>
         private TM GetMessageContext(string userName, bool createIfNotExists)
         {
