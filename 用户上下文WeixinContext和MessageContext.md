@@ -102,6 +102,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
             ...
         }
 ```
+
 WeixinContext中有两个用于储存用户上下文的对象：MessageCollection及MessageQueue。
 
 这两个对象中的元素集合是重合的，但是MessageQueue对元素进行了排序，以便及时处理掉顶部过期的上下文。
