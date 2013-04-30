@@ -19,9 +19,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// </summary>
         public void Restore()
         {
-            MessageCollection = new Dictionary<string, TM>(StringComparer.OrdinalIgnoreCase);
-            MessageQueue = new List<TM>();
-            ExpireMinutes = 90;
+            ...
         }
 
         /// <summary>
@@ -32,33 +30,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <returns></returns>
         private TM GetMessageContext(string userName)
         {
-            //检查并移除过期记录，为了尽量节约资源，这里暂不使用独立线程轮询
-            while (MessageQueue.Count > 0)
-            {
-                var firstMessageContext = MessageQueue[0];
-                var timeSpan = DateTime.Now - firstMessageContext.LastActiveTime;
-                if (timeSpan.TotalMinutes >= ExpireMinutes)
-                {
-                    MessageQueue.RemoveAt(0);//从队列中移除过期对象
-                    MessageCollection.Remove(firstMessageContext.UserName);//从集合中删除过期对象
-                }
-                else
-                {
-                    break;
-                }
-            }
-
-            /* 
-             * 全局只有在这里用到MessageCollection.ContainsKey
-             * 充分分离MessageCollection内部操作，
-             * 为以后变化或扩展MessageCollection留余地
-             */
-            if (!MessageCollection.ContainsKey(userName))
-            {
-                return null;
-            }
-
-            return MessageCollection[userName];
+            ...
         }
 
         /// <summary>
@@ -70,24 +42,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <returns></returns>
         private TM GetMessageContext(string userName, bool createIfNotExists)
         {
-            var messageContext = GetMessageContext(userName);
-
-            if (messageContext == null)
-            {
-                if (createIfNotExists)
-                {
-                    //全局只在这一个地方使用MessageCollection.Add
-                    MessageCollection[userName] = new TM() { UserName = userName };
-                    messageContext = GetMessageContext(userName);
-                    //插入列队
-                    MessageQueue.Add(messageContext); //最新的排到末尾
-                }
-                else
-                {
-                    return null;
-                }
-            }
-            return messageContext;
+            ...
         }
 
 
@@ -97,10 +52,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <returns></returns>
         public TM GetMessageContext(IRequestMessageBase requestMessage)
         {
-            lock (WeixinContextGlobal.Lock)
-            {
-                return GetMessageContext(requestMessage.FromUserName, true);
-            }
+            ...
         }
 
         /// <summary>
@@ -109,10 +61,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <returns></returns>
         public TM GetMessageContext(IResponseMessageBase responseMessage)
         {
-            lock (WeixinContextGlobal.Lock)
-            {
-                return GetMessageContext(responseMessage.ToUserName, true);
-            }
+            ...
         }
 
         /// <summary>
@@ -121,26 +70,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <param name="requestMessage">请求信息</param>
         public void InsertMessage(IRequestMessageBase requestMessage)
         {
-            lock (WeixinContextGlobal.Lock)
-            {
-                var userName = requestMessage.FromUserName;
-                var messageContext = GetMessageContext(userName, true);
-                if (messageContext.RequestMessages.Count > 0)
-                {
-                    //如果不是新建的对象，把当前对象移到队列尾部（新对象已经在底部）
-                    var messageContextInQueue =
-                        MessageQueue.FindIndex(z => z.UserName == userName);
-
-                    if (messageContextInQueue >= 0)
-                    {
-                        MessageQueue.RemoveAt(messageContextInQueue); //移除当前对象
-                        MessageQueue.Add(messageContext); //插入到末尾
-                    }
-                }
-
-                messageContext.LastActiveTime = DateTime.Now;//记录请求时间
-                messageContext.RequestMessages.Add(requestMessage);//录入消息
-            }
+            ...
         }
 
         /// <summary>
@@ -149,11 +79,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <param name="responseMessage">响应信息</param>
         public void InsertMessage(IResponseMessageBase responseMessage)
         {
-            lock (WeixinContextGlobal.Lock)
-            {
-                var messageContext = GetMessageContext(responseMessage.ToUserName, true);
-                messageContext.ResponseMessages.Add(responseMessage);
-            }
+            ...
         }
 
         /// <summary>
@@ -163,11 +89,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <returns></returns>
         public IRequestMessageBase GetLastRequestMessage(string userName)
         {
-            lock (WeixinContextGlobal.Lock)
-            {
-                var messageContext = GetMessageContext(userName, true);
-                return messageContext.RequestMessages.LastOrDefault();
-            }
+            ...
         }
 
         /// <summary>
@@ -177,11 +99,7 @@ WeixinContext是所有单个用户上下文（MessageContext）实体的容器�
         /// <returns></returns>
         public IResponseMessageBase GetLastResponseMessage(string userName)
         {
-            lock (WeixinContextGlobal.Lock)
-            {
-                var messageContext = GetMessageContext(userName, true);
-                return messageContext.ResponseMessages.LastOrDefault();
-            }
+            ...
         }
 ```
 WeixinContext中有两个用于储存用户上下文的对象：MessageCollection及MessageQueue。
