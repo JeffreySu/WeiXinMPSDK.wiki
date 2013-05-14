@@ -2,7 +2,7 @@
 --------------
 由于微信公众平台的特殊机制，所有的信息都由微信服务器转发而来，因此服务器是无法使用Session对用户会话的上下文进行管理的。
 
-为此SDK增加了上下文的模块，并集成到了[MessageHandler](https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8MessageHandler%E7%AE%80%E5%8C%96%E6%B6%88%E6%81%AF%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B)中。
+为此Senparc.WeiXin.MP SDK增加了上下文的模块，并集成到了[MessageHandler](https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8MessageHandler%E7%AE%80%E5%8C%96%E6%B6%88%E6%81%AF%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B)中。
 
 WeixinContext
 ----------------
@@ -108,6 +108,8 @@ WeixinContext中有两个用于储存用户上下文的对象：MessageCollectio
 这两个对象中的元素集合是重合的，但是MessageQueue对元素进行了排序，以便及时处理掉顶部过期的上下文。
 
 ExpireMinutes用于定义上下文时间有效期，默认为90分钟。可以在程序的任何地方设置设个参数，且立即生效。
+
+PS：MessageQueue中删除过期数据的逻辑以极高的效率运作，开发时无需考虑CPU占用及对象冲突的问题（额外校验时间是否超时）。
 
 
 ## MessageContext
