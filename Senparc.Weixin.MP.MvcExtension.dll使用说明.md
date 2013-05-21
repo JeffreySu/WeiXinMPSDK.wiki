@@ -48,7 +48,8 @@ namespace Senparc.Weixin.MP.Sample.Controllers
     {
         if (!CheckSignature.Check(signature, timestamp, nonce, Token))
         {
-            return Content("参数错误！");//v0.7-
+            //return Content("参数错误！");//v0.7-
+            return new WeixinResult("参数错误！");//v0.8+
         }
 
         var messageHandler = new CustomMessageHandler(Request.InputStream);
