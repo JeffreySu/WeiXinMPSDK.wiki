@@ -11,7 +11,7 @@ Senparc.Weixin.MP.MvcExtension.dll是专门为MVC（4.0）项目而添加的扩�
 下面简单介绍一下这两个方法的使用。
 
 #验证和过滤微信客户端请求：WeixinInternalRequest
-```C#
+``` C#
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,7 +38,7 @@ namespace Senparc.Weixin.MP.Sample.Controllers
 只需要引用`using Senparc.Weixin.MP.MvcExtension;`，给Action加上[WeixinInternalRequest("message")]属性即可实现这个过滤，其中message为访问被拒绝时显示在网页上的文字。
 
 #简化MessageHandler输出：WeixinResult
-```C#
+``` C#
     /// <summary>
     /// 最简化的处理流程
     /// </summary>
