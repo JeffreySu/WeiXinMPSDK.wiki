@@ -11,7 +11,7 @@ Senparc.Weixin.MP.MvcExtension.dll是专门为MVC（4.0）项目而添加的扩�
 下面简单介绍一下这两个方法的使用。
 
 #验证和过滤微信客户端请求：WeixinInternalRequest
-``` C#
+```C#
 using System;
 using System.Collections.Generic;
 using System.Linq;
