@@ -1,0 +1,69 @@
+Senparc.Weixin.MP.MvcExtension.dll是专门为MVC（4.0）项目而添加的扩展功能库。
+
+目前Senparc.Weixin.MP.MvcExtension.dll主要提供了下列功能：
+
+1. 对来自非微信客户端的网页请求进行过滤。
+
+2. 简化MVC中HandlerMessage的输出，让编程人员忽略ResponseMessage及ResponseDocument这些“中间产物”的操作（当然只要你愿意，还是可以用以前的方法进行操作，这只是个扩展）。 
+
+下面简单介绍一下这两个方法的使用。
+
+#验证和过滤微信客户端请求
+```C#
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace Senparc.Weixin.MP.Sample.Controllers
+{
+    using Senparc.Weixin.MP.MvcExtension;
+
+    /// <summary>
+    /// 演示Senparc.Weixin.MP.MvcExtension.WeixinInternalRequestAttribute
+    /// </summary>
+    public class FilterTestController : Controller
+    {
+        [WeixinInternalRequest("访问被拒绝，请通过微信客户端访问！")]
+        public ActionResult Index()
+        {
+            return Content("访问正常。当前地址：" + Request.Url.PathAndQuery + "<br />请点击右上角转发按钮，使用【在浏览器中打开】功能进行测试！<br />或者也可以直接在外部浏览器打开http://weixin.senparc.com/FilterTest/进行测试。");
+        }
+    }
+}
+```
+只需要引用`using Senparc.Weixin.MP.MvcExtension;`，给Action加上[WeixinInternalRequest("message")]属性即可实现这个过滤，其中message为访问被拒绝时显示在网页上的文字。
+
+#简化MessageHandler输出
+```C#
+    /// <summary>
+    /// 最简化的处理流程
+    /// </summary>
+    [HttpPost]
+    [ActionName("MiniPost")]
+    public ActionResult MiniPost(string signature, string timestamp, string nonce, string echostr)
+    {
+        if (!CheckSignature.Check(signature, timestamp, nonce, Token))
+        {
+            return Content("参数错误！");//v0.7-
+        }
+
+        var messageHandler = new CustomMessageHandler(Request.InputStream);
+
+        messageHandler.Execute();//执行微信处理过程
+
+        //return Content(messageHandler.ResponseDocument.ToString());//v0.7-
+        return new WeixinResult(messageHandler);//v0.8+
+    }
+```
+在Senparc.Weixin.MP v0.7之前（未添加MvcExtension扩展），我们这样处理返回数据：
+
+`return Content(messageHandler.ResponseDocument.ToString());`
+
+现在可以直接返回WeixinResult类型：
+
+`return new WeixinResult(messageHandler);`
+
+这样做的好处是可以在开发过程中忽略ResponseDocument、ResponseMessage及Linq to XML的相关方法，专注于业务逻辑实现。同时WeixinResult对messageHandler输出结果的封装也将输出逻辑独立出来，将来dll升级的时候可以享受诸多好处，比如统一的性能优化等等。
+
