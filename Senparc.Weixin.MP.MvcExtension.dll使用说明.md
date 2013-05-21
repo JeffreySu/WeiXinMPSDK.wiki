@@ -1,14 +1,16 @@
 Senparc.Weixin.MP.MvcExtension.dll是专门为MVC（4.0）项目而添加的扩展功能库。
 
 目前Senparc.Weixin.MP.MvcExtension.dll主要提供了下列功能：
-
-1. 对来自非微信客户端的网页请求进行过滤。
-
-2. 简化MVC中HandlerMessage的输出，让编程人员忽略ResponseMessage及ResponseDocument这些“中间产物”的操作（当然只要你愿意，还是可以用以前的方法进行操作，这只是个扩展）。 
+ 
+> WeixinInternalRequest：强制过滤来自非微信客户端的网页请求（无法在外部浏览器中打开使用此属性的Action）。
+ 
+ 
+> WeixinResult：封装后的微信数据返回类型（配合MessageHandler使用）。简化MVC中HandlerMessage的输出，让编程人员忽略ResponseMessage及ResponseDocument这些“中间产物”的操作（当然只要你愿意，还是可以用以前的方法进行操作，这只是个扩展）。 
+ 
 
 下面简单介绍一下这两个方法的使用。
 
-#验证和过滤微信客户端请求
+#验证和过滤微信客户端请求：WeixinInternalRequest
 ```C#
 using System;
 using System.Collections.Generic;
@@ -35,7 +37,7 @@ namespace Senparc.Weixin.MP.Sample.Controllers
 ```
 只需要引用`using Senparc.Weixin.MP.MvcExtension;`，给Action加上[WeixinInternalRequest("message")]属性即可实现这个过滤，其中message为访问被拒绝时显示在网页上的文字。
 
-#简化MessageHandler输出
+#简化MessageHandler输出：WeixinResult
 ```C#
     /// <summary>
     /// 最简化的处理流程
@@ -66,4 +68,3 @@ namespace Senparc.Weixin.MP.Sample.Controllers
 `return new WeixinResult(messageHandler);`
 
 这样做的好处是可以在开发过程中忽略ResponseDocument、ResponseMessage及Linq to XML的相关方法，专注于业务逻辑实现。同时WeixinResult对messageHandler输出结果的封装也将输出逻辑独立出来，将来dll升级的时候可以享受诸多好处，比如统一的性能优化等等。
-
