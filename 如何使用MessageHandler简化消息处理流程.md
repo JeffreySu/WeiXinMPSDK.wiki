@@ -28,7 +28,7 @@ namespace Senparc.Weixin.MP.Sample.CustomerMessageHandler
         }
         public override IResponseMessageBase DefaultResponseMessage(IRequestMessageBase requestMessage)
         {
-            var responseMessage = this.CreateResponseMessage<ResponseMessageText>();
+            var responseMessage = this.CreateResponseMessage<ResponseMessageText>();//ResponseMessageText也可以是News等其他类型
             responseMessage.Content = "这条消息来自DefaultResponseMessage。";
             return responseMessage;
         }
