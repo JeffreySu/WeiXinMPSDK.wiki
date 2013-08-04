@@ -26,51 +26,25 @@ namespace Senparc.Weixin.MP.Sample.CustomerMessageHandler
         {
 
         }
-
-        public override IResponseMessageBase OnEvent_ClickRequest(RequestMessageEvent_Click requestMessage)
+        public override IResponseMessageBase DefaultResponseMessage(IRequestMessageBase requestMessage)
         {
-            throw new NotImplementedException();
-        }
-
-        public override IResponseMessageBase OnEvent_EnterRequest(RequestMessageEvent_Enter requestMessage)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override IResponseMessageBase OnEvent_LocationRequest(RequestMessageEvent_Location requestMessage)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override IResponseMessageBase OnEvent_SubscribeRequest(RequestMessageEvent_Subscribe requestMessage)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override IResponseMessageBase OnEvent_UnsubscribeRequest(RequestMessageEvent_Unsubscribe requestMessage)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override IResponseMessageBase OnImageRequest(RequestMessageImage requestMessage)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override IResponseMessageBase OnLocationRequest(RequestMessageLocation requestMessage)
-        {
-            throw new NotImplementedException();
+            var responseMessage = this.CreateResponseMessage<ResponseMessageText>();
+            responseMessage.Content = "这条消息来自DefaultResponseMessage。";
+            return responseMessage;
         }
 
         public override IResponseMessageBase OnTextRequest(RequestMessageText requestMessage)
         {
-            throw new NotImplementedException();
+            //...
         }
 
         public override IResponseMessageBase OnVoiceRequest(RequestMessageVoice requestMessage)
         {
-            throw new NotImplementedException();
+            //...
         }
+
+        //更多没有重写的OnXX方法，将默认返回DefaultResponseMessage中的结果。
+        ....
     }
 }
 ```
