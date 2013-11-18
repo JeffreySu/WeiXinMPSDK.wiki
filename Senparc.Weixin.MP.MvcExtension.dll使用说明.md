@@ -27,7 +27,7 @@ namespace Senparc.Weixin.MP.Sample.Controllers
     /// </summary>
     public class FilterTestController : Controller
     {
-        [WeixinInternalRequest("访问被拒绝，请通过微信客户端访问！")]
+        [WeixinInternalRequest("访问被拒绝，请通过微信客户端访问！" , "nofilter")]
         public ActionResult Index()
         {
             return Content("访问正常。当前地址：" + Request.Url.PathAndQuery + "<br />请点击右上角转发按钮，使用【在浏览器中打开】功能进行测试！<br />或者也可以直接在外部浏览器打开http://weixin.senparc.com/FilterTest/进行测试。");
@@ -36,6 +36,8 @@ namespace Senparc.Weixin.MP.Sample.Controllers
 }
 ```
 只需要引用`using Senparc.Weixin.MP.MvcExtension;`，给Action加上[WeixinInternalRequest("message")]属性即可实现这个过滤，其中message为访问被拒绝时显示在网页上的文字。
+
+第二个参数为可选参数，nofilter表示如果访问的url中，有nofilter这个参数，且不为空，则忽略对浏览器的判断。例如：?id=1&nofilter=1。此功能可以在本地测试的时候提供很大的便利，当然实际发布的时候建议将这个参数留空，或设置一个更复杂的参数。
 
 #简化MessageHandler输出：WeixinResult
 ``` C#
