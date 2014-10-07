@@ -53,7 +53,9 @@ namespace Senparc.Weixin.MP.Sample.CommonService.CustomMessageHandler
 ```
 
 所有的修改也就是添加两处
-··· <IRequestMessageBase,IResponseMessageBase>
+··· C#
+<IRequestMessageBase,IResponseMessageBase>
+···
 
 具体Demo可以看[CustomMessageContext.cs](https://github.com/JeffreySu/WeiXinMPSDK/blob/master/Senparc.Weixin.MP.Sample/Senparc.Weixin.MP.Sample.CommonService/MessageHandlers/CustomMessageHandler/CustomMessageContext.cs)
 
