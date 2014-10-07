@@ -26,4 +26,4 @@ namespace Senparc.Weixin.MP.Sample.CommonService.CustomMessageHandler
 }
 ```
 
-具体Demo可以看[https://github.com/JeffreySu/WeiXinMPSDK/blob/master/Senparc.Weixin.MP.Sample/Senparc.Weixin.MP.Sample.CommonService/MessageHandlers/CustomMessageHandler/CustomMessageContext.cs](这里)
+具体Demo可以看(https://github.com/JeffreySu/WeiXinMPSDK/blob/master/Senparc.Weixin.MP.Sample/Senparc.Weixin.MP.Sample.CommonService/MessageHandlers/CustomMessageHandler/CustomMessageContext.cs)[这里]
