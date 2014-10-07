@@ -1,6 +1,8 @@
 Senparc.Weixin.MP v9.3 已经重写了部分MessageHandler相关代码，原先自定义一个CustomMessageContext的过程如下：
 
 ``` C#
+using Senparc.Weixin.Context;
+using Senparc.Weixin.MP.Entities;
 namespace Senparc.Weixin.MP.Sample.CommonService.CustomMessageHandler
 {
     public class CustomMessageContext : MessageContext
