@@ -8,5 +8,5 @@
 
 [Senparc.Weixin.MP.MvcExtension.dll使用说明](https://github.com/JeffreySu/WeiXinMPSDK/wiki/Senparc.Weixin.MP.MvcExtension.dll%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 
-[微信公众平台使用Q&A]
-(https://github.com/JeffreySu/WeiXinMPSDK/wiki/QA)
+[微信技术交流社区]
+(https://www.weiweihi.com/QA)
