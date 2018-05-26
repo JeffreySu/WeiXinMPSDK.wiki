@@ -8,8 +8,7 @@
 
 [Senparc.Weixin.MP.MvcExtension.dll使用说明](https://github.com/JeffreySu/WeiXinMPSDK/wiki/Senparc.Weixin.MP.MvcExtension.dll%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 
-[使用 Nuget 将 SDK 安装到项目中]
-(https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E4%BD%BF%E7%94%A8-Nuget-%E5%B0%86-SDK-%E5%AE%89%E8%A3%85%E5%88%B0%E9%A1%B9%E7%9B%AE%E4%B8%AD)
+[使用 Nuget 将 SDK 安装到项目中](https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E4%BD%BF%E7%94%A8-Nuget-%E5%B0%86-SDK-%E5%AE%89%E8%A3%85%E5%88%B0%E9%A1%B9%E7%9B%AE%E4%B8%AD)
 
 [微信技术交流社区]
 (https://www.weiweihi.com/QA)
