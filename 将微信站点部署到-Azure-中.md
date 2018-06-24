@@ -21,3 +21,30 @@
 
 ## 2. 设置 App Service
 
+根据已经申请的中国（azure.cn）或国际版（azure.com）账号，点击上一步骤中的 <img src="http://azuredeploy.net/deploybutton.png"/> 按钮，进行如下操作（截图为国际版，中国版对应的是中文）。
+
+### 1) 设置参数
+
+![](https://github.com/JeffreySu/WeixinAzureDeploy/blob/master/pics/02-AzurePortal.png)
+
+### 2) 提交，开通资源
+
+![](https://github.com/JeffreySu/WeixinAzureDeploy/blob/master/pics/03-Resources.png)
+
+### 3) 使用 Visual Studio 打开需要部署的解决方案，在【解决方案资源管理器】中对 Web 项目点击鼠标右键，选择 Publish（发布）
+
+![](https://github.com/JeffreySu/WeixinAzureDeploy/blob/master/pics/Publish-Button.jpg)
+
+### 4) 选择 App Service > Select Existing，并点击 Publish（发布）按钮
+
+![](https://github.com/JeffreySu/WeixinAzureDeploy/blob/master/pics/05-VSPublish1.png)
+
+### 5) 登录 Azure 账号，选择刚才创建好的 App Service 资源
+
+![](https://github.com/JeffreySu/WeixinAzureDeploy/blob/master/pics/06-VSPublish2.png)
+
+### 6) 完成部署
+
+![](https://github.com/JeffreySu/WeixinAzureDeploy/blob/master/pics/04-AppService.png)
+
+
