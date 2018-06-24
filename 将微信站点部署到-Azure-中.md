@@ -1,0 +1,23 @@
+将项目部署到 Azure App Service 中的步骤如下（中国版和国际版流程是完全一致的，只是域名不同）。
+
+## 1. 开通 Azure App Sercice Plan
+
+> #### 关于 App Server Plan 和 App Service 的说明<br>
+> [App Service]( https://docs.microsoft.com/zh-cn/azure/app-service/azure-web-sites-web-hosting-plans-in-depth-overview ) 是 Microsoft Azure 推出的 Web 服务。每一个 App Service（相当 Web 站点）都需要对应一个 App Service Plan（相当于一台虚机，只是管理方式和权限不同）。多个App Service可以共享一个 App Service Plan。<br>
+> App Service的价格，包括使用的机器的Size，使用多少台机器，使用了多少时间，都是以App Service Plan为计费的。<br>
+> <br>
+> **举个例子**<br>
+> 假设我们建了 App Service1，放在 App Service Plan1 里面，机器是 S1，1 个实例，那么只需要付 S1 的钱。<br>
+> 如果我们又建了 App Service2，也放在 App Service Plan1 里面，那么 2 个 App Service，依然是付 1 份 S1 的钱。<br>
+> 如果我们把 App Service2 升级，变成了 2 个实例，费用会变成 S1 x 2。同时，App Service1 也会有 2 个实例。<br>
+
+
+|Azure 中国 | Azure 国际版
+|----|----
+|<a href="https://portal.azure.cn/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fxiangyan99%2FWeiXinMPSDK%2Fmaster%2FDeploy2AzureAppService%2Fazuredeploycn.json" target="_blank"><img src="http://azuredeploy.net/deploybutton.png"/></a> | <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fxiangyan99%2FWeiXinMPSDK%2Fmaster%2FDeploy2AzureAppService%2Fazuredeploy.json" target="_blank"><img src="http://azuredeploy.net/deploybutton.png"/></a>
+
+> 1) 点击以上图片链接即可使用我们预设的模板开通 App Service Plan。<br>
+> 2) 直接购买 Azure 服务的全部费用由 Azure 收取，Senparc 不会从中收取任何费用或佣金！
+
+## 2. 设置 App Service
+
