@@ -19,7 +19,7 @@ using Senparc.Weixin.MP.Entities;
 
 namespace Senparc.Weixin.MP.Sample.CustomerMessageHandler
 {
-    public class MyMessageHandler : MessageHandler<MessageContext>
+    public class MyMessageHandler : MessageHandler<DefaultMessageContext>
     {
         public MyMessageHandler(Stream inputStream)
             : base(inputStream)
