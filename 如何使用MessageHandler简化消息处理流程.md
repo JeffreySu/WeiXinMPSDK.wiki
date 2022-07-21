@@ -76,7 +76,7 @@ namespace Senparc.Weixin.Sample.MP
 ```
 ResponseMessageBase.CreateFromRequestMessage方法在主页的[readme.md](https://github.com/JeffreySu/WeiXinMPSDK/blob/master/readme.md)中已经有说明，用于指定初始化特定类型的ResponseMessage。最终返回的responseMessage可以是基于IResponseMessageBase的任何类型。
 
-第三步，在Action中使用MessageHandler（如果在Webforms里通常写在Page_Load事件中）：
+第三步，在 Controller 的 Action 中使用MessageHandler：
 ``` C#
         [HttpPost]
         [ActionName("Post")]
