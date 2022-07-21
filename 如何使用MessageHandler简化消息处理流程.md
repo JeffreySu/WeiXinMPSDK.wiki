@@ -90,7 +90,7 @@ messageHandler.Execute();用于执行整个信息处理过程，其中会调用�
 -----------
 可能您已经注意到，从v0.4.0开始，MessageHandler提供了一个泛型<TM>：
 ```C#
-    public class MyMessageHandler : MessageHandler<MessageContext>
+    public class MyMessageHandler : MessageHandler<DefaultMessageContext>
 ```
-这里的MessageContext是SDK默认提供的一个基于IMessageContext接口的类（已经基本够用），您也可以根据自己的需要实现自己的类。
+这里的DefaultMessageContext是SDK默认提供的一个基于IMessageContext接口的类（已经基本够用），您也可以根据自己的需要实现自己的类。
 关于上下文的说明见这里：[用户上下文WeixinContext和MessageContext](https://github.com/JeffreySu/WeiXinMPSDK/wiki/%E7%94%A8%E6%88%B7%E4%B8%8A%E4%B8%8B%E6%96%87WeixinContext%E5%92%8CMessageContext)。
