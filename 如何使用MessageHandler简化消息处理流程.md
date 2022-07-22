@@ -78,20 +78,20 @@ namespace Senparc.Weixin.Sample.MP
 
 第三步，在 Controller 的 Action 中使用MessageHandler（（示例代码见`/Samples/MP/Controllers/WeixinController.cs`））：
 ``` C#
-        [HttpPost]
-        [ActionName("Post")]
-        public async Task<ActionResult> Post(string signature, string timestamp, string nonce, string echostr)
-        {
-            if (!CheckSignature.Check(signature, timestamp, nonce, Token))
-            {
-                return Content("参数错误！");
-            }
+[HttpPost]
+[ActionName("Post")]
+public async Task<ActionResult> Post(string signature, string timestamp, string nonce, string echostr)
+{
+    if (!CheckSignature.Check(signature, timestamp, nonce, Token))
+    {
+        return Content("参数错误！");
+    }
 
-            var messageHandler = new CustomerMessageHandler(Request.InputStream);
-            var ct = new CancellationToken();
-            await messageHandler.ExecuteAsync(ct);//执行微信处理过程（关键）
-            return new FixWeixinBugWeixinResult(messageHandler);
-        }
+    var messageHandler = new CustomerMessageHandler(Request.InputStream);
+    var ct = new CancellationToken();
+    await messageHandler.ExecuteAsync(ct);//执行微信处理过程（关键）
+    return new FixWeixinBugWeixinResult(messageHandler);
+}
 ```
 `await messageHandler.ExecuteAsync();` 用于执行整个信息处理过程，其中会调用重写的 OnxxRequestAsync 方法。
 
