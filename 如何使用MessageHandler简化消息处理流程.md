@@ -76,7 +76,7 @@ namespace Senparc.Weixin.Sample.MP
 ```
 `ResponseMessageBase.CreateFromRequestMessage` 用于指定初始化特定类型的ResponseMessage。最终返回的responseMessage可以是基于IResponseMessageBase的任何类型。格式是`ResponseMessage+类型后缀`。
 
-第三步，在 Controller 的 Action 中使用MessageHandler（（示例代码见`/Samples/MP/Controllers/WeixinController.cs`））：
+第三步，在 Controller 的 Action 中使用MessageHandler（示例代码见`/Samples/MP/Controllers/WeixinController.cs`）：
 ``` C#
 [HttpPost]
 [ActionName("Post")]
