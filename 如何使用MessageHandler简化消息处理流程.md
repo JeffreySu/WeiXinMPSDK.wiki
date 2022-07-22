@@ -76,7 +76,7 @@ namespace Senparc.Weixin.Sample.MP
 ```
 `ResponseMessageBase.CreateFromRequestMessage` 用于指定初始化特定类型的ResponseMessage。最终返回的responseMessage可以是基于IResponseMessageBase的任何类型。格式是`ResponseMessage+类型后缀`。
 
-第三步，在 Controller 的 Action 中使用MessageHandler（示例代码见`/Samples/MP/Controllers/WeixinController.cs`）：
+第三步，在 Controller 的 Action 中使用MessageHandler（示例代码见`/Samples/MP/Controllers/WeixinController.cs`），关键代码只需三步：
 ``` C#
 [HttpPost]
 [ActionName("Post")]
@@ -87,10 +87,11 @@ public async Task<ActionResult> Post(string signature, string timestamp, string 
         return Content("参数错误！");
     }
 
-    var messageHandler = new CustomerMessageHandler(Request.InputStream);
     var ct = new CancellationToken();
-    await messageHandler.ExecuteAsync(ct);//执行微信处理过程（关键）
-    return new FixWeixinBugWeixinResult(messageHandler);
+
+    var messageHandler = new CustomerMessageHandler(Request.InputStream);//接收消息（第一步）
+    await messageHandler.ExecuteAsync(ct);//执行微信处理过程（关键，第二步）
+    return new FixWeixinBugWeixinResult(messageHandler);//返回（第三步）
 }
 ```
 `await messageHandler.ExecuteAsync();` 用于执行整个信息处理过程，其中会调用重写的 OnxxRequestAsync 方法。
