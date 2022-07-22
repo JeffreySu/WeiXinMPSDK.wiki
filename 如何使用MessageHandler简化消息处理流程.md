@@ -74,7 +74,7 @@ namespace Senparc.Weixin.Sample.MP
             return responseMessage;
         }
 ```
-ResponseMessageBase.CreateFromRequestMessage方法在主页的[readme.md](https://github.com/JeffreySu/WeiXinMPSDK/blob/master/readme.md)中已经有说明，用于指定初始化特定类型的ResponseMessage。最终返回的responseMessage可以是基于IResponseMessageBase的任何类型。
+`ResponseMessageBase.CreateFromRequestMessage` 用于指定初始化特定类型的ResponseMessage。最终返回的responseMessage可以是基于IResponseMessageBase的任何类型。格式是`ResponseMessage+类型后缀`。
 
 第三步，在 Controller 的 Action 中使用MessageHandler：
 ``` C#
@@ -97,7 +97,7 @@ ResponseMessageBase.CreateFromRequestMessage方法在主页的[readme.md](https:
 
 用户上下文
 -----------
-可能您已经注意到，从v0.4.0开始，MessageHandler提供了一个泛型<TM>：
+MessageHandler 基类提供了一个泛型<TM>：
 ```C#
     public class MyMessageHandler : MessageHandler<DefaultMessageContext>
 ```
