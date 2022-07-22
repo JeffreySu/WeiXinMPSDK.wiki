@@ -76,7 +76,7 @@ namespace Senparc.Weixin.Sample.MP
 ```
 `ResponseMessageBase.CreateFromRequestMessage` 用于指定初始化特定类型的ResponseMessage。最终返回的responseMessage可以是基于IResponseMessageBase的任何类型。格式是`ResponseMessage+类型后缀`。
 
-第三步，在 Controller 的 Action 中使用MessageHandler：
+第三步，在 Controller 的 Action 中使用MessageHandler（（示例代码见`/Samples/MP/Controllers/WeixinController.cs`））：
 ``` C#
         [HttpPost]
         [ActionName("Post")]
@@ -94,6 +94,43 @@ namespace Senparc.Weixin.Sample.MP
         }
 ```
 `await messageHandler.ExecuteAsync();` 用于执行整个信息处理过程，其中会调用重写的 OnxxRequestAsync 方法。
+
+要让微信服务器发现当前网址，需要在微信后台配置消息URL，此时我们需要创建另外一个 GET 请求类型的 Action 用于验证：
+
+下面的Token需要和微信公众平台后台设置的Token同步，如果经常更换建议写入Web.config等配置文件（实际使用过程中两列建议使用数字+英文大小写改写Token，Token一旦被破解，微信请求将很容易被伪造！）：
+```C#
+public readonly string Token = "weixin";
+```
+下面这个Action（Get）用于接收并返回微信后台Url的验证结果，无需改动。地址如：http://domain/Weixin 或 http://domain/Weixin/Index
+
+
+```C#
+/// <summary>
+/// 微信后台验证地址（使用Get），微信后台的“接口配置信息”的Url填写如：http://sdk.weixin.senparc.com/weixin
+/// </summary>
+[HttpGet]
+[ActionName("Index")]
+public ActionResult Get(PostModel postModel, string echostr)
+{
+    if (CheckSignature.Check(postModel.Signature, postModel.Timestamp, postModel.Nonce, Token))
+    {
+        return Content(echostr); //返回随机字符串则表示验证通过
+    }
+    else
+    {
+        return Content("failed:" + postModel.Signature + "," + CheckSignature.GetSignature(postModel.Timestamp, postModel.Nonce, Token) + "。" +
+            "如果你在浏览器中看到这句话，说明此地址可以被作为微信公众账号后台的Url，请注意保持Token一致。");
+    }
+}
+```
+上述方法中的PostModel是一个包括了了Signature、Timestamp、Nonce（由微信服务器通过请求时的Url参数传入），以及AppId、Token、EncodingAESKey等一系列内部敏感的信息（需要自行传入）的实体类，和另外一个 Post 请求类型的 Action 一致。
+
+### 使用 WebApi
+> 特别注意：如果您是使用 WebApi，某些情况下可能需要对复杂类型进行标记才能自动填充，否则也可以拆散成单个的参数，如：
+
+```C#
+public ActionResult Get(string signature, string timestamp, string nonce, string echostr)
+```
 
 用户上下文
 -----------
