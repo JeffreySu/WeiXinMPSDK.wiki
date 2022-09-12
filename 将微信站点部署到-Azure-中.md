@@ -1,3 +1,5 @@
+> 注意：本文档已经不适用于最新的 Azure 部署方式，可直接使用 Visual Studio 的“发布”功能部署至 Azure。
+
 将项目部署到 Azure App Service 中的步骤如下（中国版和国际版流程是完全一致的，只是域名不同）。
 
 ## 1. 开通 Azure App Sercice Plan
