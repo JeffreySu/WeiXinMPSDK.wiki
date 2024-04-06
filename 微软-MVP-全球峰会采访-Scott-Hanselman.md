@@ -16,4 +16,4 @@ B 站：https://www.bilibili.com/video/BV1sM4m1R7ps/
 
 或加微信：SenparcWeChat。
 
-感谢您对盛派、盛派开发者社区机器开源项目的支持！
+感谢您对盛派、盛派开发者社区及其开源项目的支持！
